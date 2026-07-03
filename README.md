@@ -1,4 +1,4 @@
-## Theme for Seren & AuraMod users
+﻿## Theme for Prism & AuraMod users
                   SmartPlay PopUp             
 ![nextup up popup](https://camo.githubusercontent.com/d80df5ed8b05dd3c62d02ecf26d79ca6f758021920cae0a7f4e66fd90c74de4f/68747470733a2f2f692e696d6775722e636f6d2f647361557075452e6a7067)
 
@@ -12,35 +12,35 @@
 
 
 ##### Requirements
-* Seren - 2.x or greater
+* Prism - 2.x or greater
 * AuraMod - Latest Repo version or higher 
 
-**This theme is a modified version of SerenTheme-SerenMod-Full, use at your own risk with other skins.**
+**This theme is a modified version of PrismTheme-PrismMod-Full, use at your own risk with other skins.**
 
-*The text color for this theme is controlled by Serens  Settings called "Select Text Highlight Color..." Found in Seren Settings > Interface*
+*The text color for this theme is controlled by Prism's **Select Text Highlight Color** setting (Prism Settings → Interface).*
 
 -----------
 
-##### To install this theme in Seren, navigate to:
+##### To install this theme in Prism, navigate to:
 
-`Seren -> Tools > Open Settings Menu -> Theme Manager -> Interface > (themes section) Install Theme -> Web Location`
+`Prism → Tools → Theme Manager → Install Theme → Web Location`
 
 And enter the following URL:
-https://www.github.com/goldenfreddy0703/seren.theme.auramod/zipball/master/
+https://www.github.com/goldenfreddy0703/prism.theme.auramod/zipball/master/
 
 ------------
 
 
 You can also download the `.zip` file directly from the same URL, and install it from:
 
-`Seren -> Tools > Open Settings Menu -> Theme Manager -> Interface > (themes section) Install Theme ->  Browse`
+`Prism → Tools → Theme Manager → Install Theme → Browse`
 
 ------------
 
 
 
 
-*The creator of this theme is not affiliated with Seren, AuraMod, or Kodi.*
+*The creator of this theme is not affiliated with Prism, AuraMod, or Kodi.*
 
 *All Credit goes to Drinfernoo and SerpentDrago for helping me make this possible also with the help of Jurialmunkey.*
 
