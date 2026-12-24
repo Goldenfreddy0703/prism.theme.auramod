@@ -1,146 +1,234 @@
-﻿<window type="dialog">
-    <defaultcontrol>2</defaultcontrol>
-    <coordinates>
-        <left>0</left>
-        <top>0</top>
-    </coordinates>
-    <controls>
-        <!-- Background Texture -->
-        <control type="image">
-            <texture>$INFO[Window().Property(texture.white)]</texture>
-            <colordiffuse>FF000000</colordiffuse>
-        </control>
-        <control type="list" id="1100">
-        </control>
-
-        <!-- Background -->
-        <control type="image">
-            <top>0</top>
-            <left>0</left>
-            <width>1920</width>
-            <height>1080</height>
-            <texture background="true">$INFO[Window().Property(item.art.fanart)]</texture>
-        </control>
-        
-        <!-- MultiFanart -->
-            <control type="group">
-                <visible>Skin.HasSetting(SkinHelper.EnableExtraFanart) + System.HasAddon(script.artwork.helper)</visible>
-            
-                <control type="fadelabel" id="1010">
-                    <info>Window().Property(item.art.fanart)</info>
-                    <info>Window().Property(item.art.fanart1)</info>
-                    <info>Window().Property(item.art.fanart2)</info>
-                    <info>Window().Property(item.art.fanart3)</info>
-                    <info>Window().Property(item.art.fanart4)</info>
-                    <info>Window().Property(item.art.fanart5)</info>
-                    <info>Window().Property(item.art.fanart6)</info>
-                    <info>Window().Property(item.art.fanart7)</info>
-                    <info>Window().Property(item.art.fanart8)</info>
-                    <info>Window().Property(item.art.fanart9)</info>
-                    <info>Window().Property(item.art.fanart10)</info>
-                    <info>Window().Property(item.art.fanart11)</info>
-                    <info>Window().Property(item.art.fanart12)</info>
-                    <info>Window().Property(item.art.fanart13)</info>
-                    <info>Window().Property(item.art.fanart14)</info>
-                    <info>Window().Property(item.art.fanart15)</info>
-                    <info>Window().Property(item.art.fanart16)</info>
-                    <info>Window().Property(item.art.fanart17)</info>
-                    <info>Window().Property(item.art.fanart18)</info>
-                    <info>Window().Property(item.art.fanart19)</info>
-                    <info>Window().Property(item.art.fanart20)</info>
-                    <randomize>true</randomize>
-                    <pauseatend>8000</pauseatend>
-                    <scroll>false</scroll>
-                    <scrollout>false</scrollout>
-                    <resetonlabelchange>true</resetonlabelchange>
-                    <textcolor>0x00000000</textcolor>
-                </control>
-                
-                <!-- Background -->
-                <control type="multiimage">
-                    <imagepath background="true">$INFO[Control.GetLabel(1010)]</imagepath>
-                    <timeperimage>4000</timeperimage>
-                    <fadetime>1000</fadetime>
-                    <pauseatend>12000</pauseatend>
-                    <randomize>true</randomize>
-                    <loop>no</loop>
-                </control>
-            </control>
-
-        <control type="image">
-            <top>0</top>
-            <left>0</left>
-            <width>1920</width>
-            <height>1080</height>
-            <texture background="true">$INFO[Window().Property(texture.white)]</texture>
-            <colordiffuse>CC000000</colordiffuse>
-        </control>
-
-
-        <!-- Prism Logo -->
-        <control type="image" id="1001">
-            <top>-50</top>
-            <left>855</left>
-            <width>210</width>
-            <aspectratio>keep</aspectratio>
-            <texture>$INFO[Window().Property(prism.logo)]</texture>
-        </control>
-        <control>
-            <top>600</top>
-            <label>$INFO[Window().Property(iisvis)]</label>
-        </control>
-
-        <control type="label">
-            <left>0</left>
-            <top>300</top>
-            <width>100%</width>
-            <font>font12</font>
-            <align>center</align>
-            <aligny>center</aligny>
-            <textcolor>FFDDDDDD</textcolor>
-            <label>$INFO[Window().Property(notification_text)]</label>
-        </control>
-        <control type="group">
-            <left>760</left>
-            <top>550</top>
-            <width>100%</width>
-            <!-- Information -->
-            <control type="label">
-                <top>-300</top>
-                <left>-760</left>
-                <width>1920</width>
-                <font>font12</font>
-                <align>center</align>
-                <aligny>center</aligny>
-                <width>auto</width>
-                <textcolor>FFDDDDDD</textcolor>
-                <label>[COLOR $INFO[Window().Property(settings.color)]]$INFO[Window().Property(release_title)][/COLOR]</label>
-            </control>
-
-            <control type="label">
-                <top>-220</top>
-                <left>-760</left>
-                <width>1920</width>
-                <font>font12</font>
-                <align>center</align>
-                <aligny>center</aligny>
-                <width>auto</width>
-                <textcolor>FFDDDDDD</textcolor>
-                <label>Provider: [UPPERCASE][COLOR$INFO[Window().Property(settings.color)]]$INFO[Window().Property(debrid_provider)][/COLOR][/UPPERCASE] | Source:  [UPPERCASE][COLOR$INFO[Window().Property(settings.color)]]$INFO[Window().Property(source_provider)][/COLOR][/UPPERCASE]</label>
-            </control>
-
-            <control type="label">
-                <top>-140</top>
-                <left>-760</left>
-                <width>1920</width>
-                <font>font12</font>
-                <align>center</align>
-                <aligny>center</aligny>
-                <width>auto</width>
-                <textcolor>FFDDDDDD</textcolor>
-                <label>Resolution: [UPPERCASE][COLOR$INFO[Window().Property(settings.color)]]$INFO[Window().Property(source_resolution)][/COLOR][UPPERCASE] | Info: [UPPERCASE][COLOR$INFO[Window().Property(settings.color)]]$INFO[Window().Property(info_text)][/COLOR][/UPPERCASE]</label>
-            </control>
-
-        </control>
-    </controls>
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Prism theme for AuraMOD. Resolving one source after another (gui/windows/resolver_window.py). 9999: hidden close button. -->
+<window type="dialog">
+	<coordinates>
+		<left>0</left>
+		<top>0</top>
+		<width>1920</width>
+		<height>1080</height>
+	</coordinates>
+	<controls>
+		<control type="group">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<texture>p_white.png</texture>
+				<colordiffuse>main_bg_100</colordiffuse>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">$INFO[Window().Property(item.art.fanart)]</texture>
+				<fadetime>300</fadetime>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<texture>p_white.png</texture>
+				<colordiffuse>80181818</colordiffuse>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>240</top>
+				<width>1920</width>
+				<height>840</height>
+				<texture>p_fade_bottom.png</texture>
+				<colordiffuse>FF0A0A0A</colordiffuse>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>440</top>
+				<width>1920</width>
+				<height>640</height>
+				<texture>p_fade_bottom.png</texture>
+				<colordiffuse>FF0A0A0A</colordiffuse>
+			</control>
+			<control type="image">
+				<left>360</left>
+				<top>340</top>
+				<width>1200</width>
+				<height>200</height>
+				<aspectratio aligny="bottom" align="center">keep</aspectratio>
+				<texture>$INFO[Window().Property(item.art.clearlogo)]</texture>
+				<visible>!String.IsEmpty(Window().Property(item.art.clearlogo))</visible>
+			</control>
+			<control type="label">
+				<left>360</left>
+				<top>460</top>
+				<width>1200</width>
+				<height>80</height>
+				<font>font_title</font>
+				<textcolor>dialog_fg_100</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$INFO[Window().Property(item.info.tvshowtitle)]</label>
+				<visible>String.IsEmpty(Window().Property(item.art.clearlogo)) + !String.IsEmpty(Window().Property(item.info.tvshowtitle))</visible>
+			</control>
+			<control type="label">
+				<left>360</left>
+				<top>460</top>
+				<width>1200</width>
+				<height>80</height>
+				<font>font_title</font>
+				<textcolor>dialog_fg_100</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$INFO[Window().Property(item.info.title)]</label>
+				<visible>String.IsEmpty(Window().Property(item.art.clearlogo)) + String.IsEmpty(Window().Property(item.info.tvshowtitle))</visible>
+			</control>
+			<control type="label">
+				<left>360</left>
+				<top>556</top>
+				<width>1200</width>
+				<height>44</height>
+				<font>font_tiny_bold</font>
+				<textcolor>dialog_fg_100</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<label>[COLOR $VAR[ColorHighlight]]S$INFO[Window().Property(item.info.season)] · E$INFO[Window().Property(item.info.episode)][/COLOR]   $INFO[Window().Property(item.info.title)]</label>
+				<visible>!String.IsEmpty(Window().Property(item.info.tvshowtitle)) + !String.IsEmpty(Window().Property(item.info.episode))</visible>
+			</control>
+			<control type="label">
+				<left>360</left>
+				<top>556</top>
+				<width>1200</width>
+				<height>44</height>
+				<font>font_tiny_bold</font>
+				<textcolor>dialog_fg_70</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<label>$INFO[Window().Property(item.info.year)]$INFO[Window().Property(item.info.genre),   ·   ]</label>
+				<visible>String.IsEmpty(Window().Property(item.info.tvshowtitle))</visible>
+			</control>
+			<control type="group">
+				<left>260</left>
+				<top>640</top>
+				<width>1400</width>
+				<height>400</height>
+				<control type="image">
+					<left>40</left>
+					<top>115</top>
+					<width>92</width>
+					<height>92</height>
+					<texture border="4">p_box.png</texture>
+					<colordiffuse>dialog_fg_12</colordiffuse>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>115</top>
+					<width>92</width>
+					<height>92</height>
+					<font>font_tiny_bold</font>
+					<textcolor>dialog_fg_100</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<label>$INFO[Window().Property(source_resolution)]</label>
+				</control>
+				<control type="label">
+					<left>160</left>
+					<top>111</top>
+					<width>1200</width>
+					<height>40</height>
+					<font>font_tiny_bold</font>
+					<textcolor>dialog_fg_100</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$INFO[Window().Property(release_title)]</label>
+				</control>
+				<control type="label">
+					<left>160</left>
+					<top>151</top>
+					<width>1200</width>
+					<height>30</height>
+					<font>font_statusbar</font>
+					<textcolor>dialog_fg_70</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<label>$INFO[Window().Property(info.hdrcodec_text),,     ]$INFO[Window().Property(info.videocodec_text),,     ]$INFO[Window().Property(info.misc_text),,     ]$INFO[Window().Property(info.audiocodec_text),,     ]$INFO[Window().Property(info.audiochannels_text),,     ]$INFO[Window().Property(info.multilang_text),,     ]$INFO[Window().Property(info.audiolang_text),,     ]$INFO[Window().Property(info.subtitlelang_text),,     ]</label>
+				</control>
+				<control type="image">
+					<left>160</left>
+					<top>186</top>
+					<width>26</width>
+					<height>26</height>
+					<aspectratio>keep</aspectratio>
+					<texture>$INFO[Window().Property(source.icon)]</texture>
+					<visible>!String.IsEmpty(Window().Property(source.icon))</visible>
+				</control>
+				<control type="label">
+					<left>198</left>
+					<top>181</top>
+					<width>1162</width>
+					<height>36</height>
+					<font>font_statusbar</font>
+					<textcolor>B3999999</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<label>$INFO[Window().Property(source_provider)]   ·   [CAPITALIZE]$INFO[Window().Property(source_type)][/CAPITALIZE]$INFO[Window().Property(source_size),   ·   ]</label>
+					<visible>!String.IsEmpty(Window().Property(source.icon))</visible>
+				</control>
+				<control type="label">
+					<left>160</left>
+					<top>181</top>
+					<width>1200</width>
+					<height>36</height>
+					<font>font_statusbar</font>
+					<textcolor>B3999999</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<label>$INFO[Window().Property(source_provider)]   ·   [CAPITALIZE]$INFO[Window().Property(source_type)][/CAPITALIZE]$INFO[Window().Property(source_size),   ·   ]</label>
+					<visible>String.IsEmpty(Window().Property(source.icon))</visible>
+				</control>
+				<control type="image">
+					<left>64</left>
+					<top>241</top>
+					<width>44</width>
+					<height>44</height>
+					<texture>p_ring.png</texture>
+					<colordiffuse>dialog_fg_12</colordiffuse>
+				</control>
+				<control type="image">
+					<left>64</left>
+					<top>241</top>
+					<width>44</width>
+					<height>44</height>
+					<texture>p_arc.png</texture>
+					<colordiffuse>$VAR[ColorHighlight]</colordiffuse>
+					<animation effect="rotate" start="360" end="0" center="auto" time="1100" loop="true" condition="true">Conditional</animation>
+				</control>
+				<control type="label">
+					<left>160</left>
+					<top>241</top>
+					<width>1200</width>
+					<height>44</height>
+					<font>font_tiny_bold</font>
+					<textcolor>dialog_fg_70</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<label>$INFO[Window().Property(notification_text)]</label>
+				</control>
+			</control>
+			<control type="button" id="9999">
+				<width>1</width>
+				<height>1</height>
+				<visible>false</visible>
+				<label/>
+			</control>
+		</control>
+	</controls>
 </window>

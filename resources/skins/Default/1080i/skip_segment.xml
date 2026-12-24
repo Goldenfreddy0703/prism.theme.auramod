@@ -1,58 +1,141 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Prism theme for AuraMOD. Skip intro/recap/credits/preview (gui/windows/skip_segment.py). 3014 time until it goes away. -->
 <window>
 	<defaultcontrol always="true">3001</defaultcontrol>
 	<onload>Dialog.Close(fullscreeninfo,true)</onload>
 	<onload>Dialog.Close(videoosd,true)</onload>
-	<include>Animation_FadeIn</include>
+	<coordinates>
+		<left>0</left>
+		<top>0</top>
+		<width>1920</width>
+		<height>1080</height>
+	</coordinates>
 	<controls>
 		<control type="group">
-			<animation type="WindowOpen" reversible="false">
-				<effect type="fade" start="0" end="100" time="300" />
-				<effect type="slide" start="400%,0" end="0,0" time="400" />
+			<left>1532</left>
+			<top>920</top>
+			<width>340</width>
+			<height>112</height>
+			<animation type="WindowOpen">
+				<effect type="fade" start="0" end="100" time="300"/>
+				<effect type="slide" start="120,0" end="0,0" time="350" tween="cubic" easing="out"/>
 			</animation>
-			<animation type="WindowClose" reversible="false">
-				<effect type="fade" start="100" end="0" time="400" />
-				<effect type="slide" start="0,0" end="400%,0" time="400" />
+			<animation type="WindowClose">
+				<effect type="fade" start="100" end="0" time="150"/>
+				<effect type="slide" start="0,0" end="60,0" time="150"/>
 			</animation>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>340</width>
+				<height>112</height>
+				<texture border="4">p_box.png</texture>
+				<colordiffuse>F2181818</colordiffuse>
+			</control>
 			<control type="group">
-				<height>9%</height>
-				<width>30%</width>
-				<right>10%</right>
-				<bottom>10%</bottom>
-				<!-- Background -->
-				<!-- Thumb -->
-				<!-- Labels -->
-				<control type="group">
-					<top>2%</top>
-					<left>48%</left>
-					<width>100%</width>
-					<!-- Buttons -->
-                    <control type="grouplist" id="3000">
-                        <left>-16</left>
-                        <bottom>-16</bottom>
-                        <height>90</height>
-                        <orientation>horizontal</orientation>
-                        <itemgap>0</itemgap>
-                        
-                        <include content="Object_IconicButton">
-                            <param name="id" value="3001" />
-                            <param name="groupid" value="9011" />
-                            <param name="label" value="$INFO[Window.Property(skip.label)]" />
-                            <param name="icon" value="special://skin/extras/icons/play3.png" />
-                            <param name="visible" value="!Integer.IsGreater(Player.TimeRemaining,180)" />
-                            <onclick>SendClick(3012)</onclick>
-                        </include>
-                        
-                        <include content="Object_IconicButton">
-                            <param name="id" value="3002" />
-                            <param name="groupid" value="9013" />
-                            <param name="label" value="Close" />
-                            <param name="icon" value="special://skin/extras/icons/disabled.png" />
-                            <param name="visible" value="true" />
-                        </include>
-                    </control>
-                </control>
-            </control>
-        </control>
-    </controls>
+				<top>8</top>
+				<width>340</width>
+				<height>50</height>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>340</width>
+					<height>50</height>
+					<texture>p_fade_left.png</texture>
+					<colordiffuse>33FFFFFF</colordiffuse>
+					<visible>Control.HasFocus(3001)</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>8</top>
+					<width>5</width>
+					<height>34</height>
+					<texture>p_white.png</texture>
+					<colordiffuse>red</colordiffuse>
+					<visible>Control.HasFocus(3001)</visible>
+				</control>
+				<control type="button" id="3001">
+					<left>0</left>
+					<top>0</top>
+					<width>340</width>
+					<height>50</height>
+					<texturefocus/>
+					<texturenofocus/>
+					<label>$INFO[Window().Property(skip.label)]</label>
+					<font>font_tiny_bold</font>
+					<align>left</align>
+					<aligny>center</aligny>
+					<textoffsetx>40</textoffsetx>
+					<textcolor>dialog_fg_70</textcolor>
+					<focusedcolor>white</focusedcolor>
+					<onup>3002</onup>
+					<ondown>3002</ondown>
+					<onleft>3002</onleft>
+					<onright>3002</onright>
+				</control>
+			</control>
+			<control type="group">
+				<top>58</top>
+				<width>340</width>
+				<height>50</height>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>340</width>
+					<height>50</height>
+					<texture>p_fade_left.png</texture>
+					<colordiffuse>33FFFFFF</colordiffuse>
+					<visible>Control.HasFocus(3002)</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>8</top>
+					<width>5</width>
+					<height>34</height>
+					<texture>p_white.png</texture>
+					<colordiffuse>red</colordiffuse>
+					<visible>Control.HasFocus(3002)</visible>
+				</control>
+				<control type="button" id="3002">
+					<left>0</left>
+					<top>0</top>
+					<width>340</width>
+					<height>50</height>
+					<texturefocus/>
+					<texturenofocus/>
+					<label>$ADDON[plugin.video.prism 30459]</label>
+					<font>font_tiny_bold</font>
+					<align>left</align>
+					<aligny>center</aligny>
+					<textoffsetx>40</textoffsetx>
+					<textcolor>dialog_fg_70</textcolor>
+					<focusedcolor>white</focusedcolor>
+					<onup>3001</onup>
+					<ondown>3001</ondown>
+					<onleft>3001</onleft>
+					<onright>3001</onright>
+				</control>
+			</control>
+			<control type="image">
+				<left>286</left>
+				<top>19</top>
+				<width>28</width>
+				<height>28</height>
+				<texture>p_skip.png</texture>
+				<colordiffuse>dialog_fg_100</colordiffuse>
+			</control>
+			<control type="progress" id="3014">
+				<left>0</left>
+				<top>0</top>
+				<width>340</width>
+				<height>4</height>
+				<texturebg colordiffuse="dialog_fg_12">p_white.png</texturebg>
+				<lefttexture/>
+				<midtexture colordiffuse="$VAR[ColorHighlight]">p_white.png</midtexture>
+				<righttexture/>
+				<overlaytexture/>
+				<reveal>true</reveal>
+			</control>
+		</control>
+	</controls>
 </window>

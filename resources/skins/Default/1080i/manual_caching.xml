@@ -1,0 +1,779 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Prism theme for AuraMOD. Pick an uncached source to cache (gui/windows/manual_caching.py). 1000 sources, 2999 close. -->
+<window type="dialog">
+	<coordinates>
+		<left>0</left>
+		<top>0</top>
+		<width>1920</width>
+		<height>1080</height>
+	</coordinates>
+	<controls>
+		<control type="group">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<visible>!String.IsEqual(Window().Property(instant_close),true)</visible>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<texture>p_white.png</texture>
+				<colordiffuse>main_bg_100</colordiffuse>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">$INFO[Window().Property(item.art.fanart)]</texture>
+				<fadetime>300</fadetime>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<texture>p_white.png</texture>
+				<colordiffuse>FanartDim_NoVignette_Reduced</colordiffuse>
+			</control>
+		</control>
+		<control type="group">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+			<animation effect="fade" end="0" time="200" condition="!String.IsEqual(Window().Property(instant_close),true)">WindowClose</animation>
+			<animation effect="fade" start="100" end="0" time="200" condition="String.IsEqual(Window().Property(resolving),true)">Conditional</animation>
+			<visible>!String.IsEqual(Window().Property(instant_close),true)</visible>
+			<control type="group">
+				<left>0</left>
+				<top>0</top>
+				<width>440</width>
+				<height>1080</height>
+				<animation type="WindowOpen">
+					<effect type="fade" start="0" end="100" time="300"/>
+					<effect type="slide" start="-440,0" end="0,0" time="350" tween="cubic" easing="out"/>
+				</animation>
+				<animation type="WindowClose">
+					<effect type="fade" start="100" end="0" time="150"/>
+					<effect type="slide" start="0,0" end="-220,0" time="150"/>
+				</animation>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>440</width>
+					<height>1080</height>
+					<texture>p_white.png</texture>
+					<colordiffuse>dialog_bg_100</colordiffuse>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>440</width>
+					<height>248</height>
+					<aspectratio>scale</aspectratio>
+					<texture background="true">$INFO[Window().Property(item.art.thumb)]</texture>
+					<fadetime>300</fadetime>
+					<visible>!String.IsEmpty(Window().Property(item.art.thumb))</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>440</width>
+					<height>248</height>
+					<aspectratio>scale</aspectratio>
+					<texture background="true">$INFO[Window().Property(item.art.landscape)]</texture>
+					<fadetime>300</fadetime>
+					<visible>String.IsEmpty(Window().Property(item.art.thumb)) + !String.IsEmpty(Window().Property(item.art.landscape))</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>440</width>
+					<height>248</height>
+					<aspectratio>scale</aspectratio>
+					<texture background="true">$INFO[Window().Property(item.art.fanart)]</texture>
+					<fadetime>300</fadetime>
+					<visible>String.IsEmpty(Window().Property(item.art.thumb)) + String.IsEmpty(Window().Property(item.art.landscape)) + !String.IsEmpty(Window().Property(item.art.fanart))</visible>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>268</top>
+					<width>370</width>
+					<height>54</height>
+					<font>font_medium_bold</font>
+					<textcolor>dialog_fg_100</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$INFO[Window().Property(item.info.tvshowtitle)]</label>
+					<visible>!String.IsEmpty(Window().Property(item.info.season))</visible>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>268</top>
+					<width>370</width>
+					<height>54</height>
+					<font>font_medium_bold</font>
+					<textcolor>dialog_fg_100</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$INFO[Window().Property(item.info.title)]</label>
+					<visible>String.IsEmpty(Window().Property(item.info.season))</visible>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>324</top>
+					<width>370</width>
+					<height>40</height>
+					<font>font_tiny_bold</font>
+					<textcolor>dialog_fg_70</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>[COLOR $VAR[ColorHighlight]]S$INFO[Window().Property(item.info.season)] · E$INFO[Window().Property(item.info.episode)][/COLOR]   $INFO[Window().Property(item.info.title)]</label>
+					<visible>!String.IsEmpty(Window().Property(item.info.season))</visible>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>324</top>
+					<width>370</width>
+					<height>40</height>
+					<font>font_tiny_bold</font>
+					<textcolor>dialog_fg_70</textcolor>
+					<align>left</align>
+					<aligny>center</aligny>
+					<scroll>true</scroll>
+					<label>$INFO[Window().Property(item.info.genre)]</label>
+					<visible>String.IsEmpty(Window().Property(item.info.season))</visible>
+				</control>
+				<control type="grouplist">
+					<left>40</left>
+					<top>376</top>
+					<width>370</width>
+					<height>36</height>
+					<orientation>horizontal</orientation>
+					<itemgap>14</itemgap>
+					<align>left</align>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="image">
+						<width>26</width>
+						<height>36</height>
+						<aspectratio>keep</aspectratio>
+						<texture>p_star.png</texture>
+						<colordiffuse>FFFFCD3C</colordiffuse>
+						<visible>!String.IsEmpty(Window().Property(item.info.rating))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>36</height>
+						<font>font_tiny_bold</font>
+						<textcolor>dialog_fg_100</textcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+						<label>$INFO[Window().Property(item.info.rating)]</label>
+						<visible>!String.IsEmpty(Window().Property(item.info.rating))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>36</height>
+						<font>font_tiny_bold</font>
+						<textcolor>dialog_fg_70</textcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+						<label>$INFO[Window().Property(item.info.year)]</label>
+						<visible>!String.IsEmpty(Window().Property(item.info.year))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>36</height>
+						<font>font_tiny_bold</font>
+						<textcolor>dialog_fg_70</textcolor>
+						<align>left</align>
+						<aligny>center</aligny>
+						<label>$INFO[Window().Property(item.info.mpaa)]</label>
+						<visible>!String.IsEmpty(Window().Property(item.info.mpaa)) + !String.IsEqual(Window().Property(item.info.mpaa),None)</visible>
+					</control>
+				</control>
+				<control type="textbox">
+					<left>40</left>
+					<top>428</top>
+					<width>370</width>
+					<height>522</height>
+					<font>font_statusbar</font>
+					<textcolor>dialog_fg_70</textcolor>
+					<autoscroll delay="5000" time="2500" repeat="8000">true</autoscroll>
+					<label>$INFO[Window().Property(item.info.plot)]</label>
+				</control>
+				<control type="group" id="2000">
+					<left>0</left>
+					<top>970</top>
+					<width>440</width>
+					<height>80</height>
+					<control type="group">
+						<top>0</top>
+						<width>440</width>
+						<height>76</height>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>440</width>
+							<height>76</height>
+							<texture>p_fade_left.png</texture>
+							<colordiffuse>33FFFFFF</colordiffuse>
+							<visible>Control.HasFocus(2999)</visible>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>8</top>
+							<width>5</width>
+							<height>60</height>
+							<texture>p_white.png</texture>
+							<colordiffuse>red</colordiffuse>
+							<visible>Control.HasFocus(2999)</visible>
+						</control>
+						<control type="button" id="2999">
+							<left>0</left>
+							<top>0</top>
+							<width>440</width>
+							<height>76</height>
+							<texturefocus/>
+							<texturenofocus/>
+							<label>$INFO[Window().Property(close.text)]</label>
+							<font>font_tiny_bold</font>
+							<align>left</align>
+							<aligny>center</aligny>
+							<textoffsetx>40</textoffsetx>
+							<textcolor>dialog_fg_70</textcolor>
+							<focusedcolor>white</focusedcolor>
+							<onup>2999</onup>
+							<ondown>2999</ondown>
+							<onleft>1000</onleft>
+							<onright>1000</onright>
+						</control>
+					</control>
+				</control>
+			</control>
+			<control type="group">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<control type="list" id="1000">
+					<left>480</left>
+					<top>40</top>
+					<width>1380</width>
+					<height>994</height>
+					<onup>1000</onup>
+					<ondown>1000</ondown>
+					<onleft>2999</onleft>
+					<onright condition="Control.IsVisible(1111)">1111</onright>
+					<pagecontrol>1111</pagecontrol>
+					<orientation>vertical</orientation>
+					<scrolltime tween="sine" easing="out">200</scrolltime>
+					<preloaditems>2</preloaditems>
+					<itemlayout height="142">
+						<control type="label">
+							<left>20</left>
+							<top>14</top>
+							<width>150</width>
+							<height>60</height>
+							<font>font_medium_bold</font>
+							<textcolor>FFF2B93B</textcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(quality)]</label>
+							<visible>String.IsEqual(ListItem.Property(quality),4K)</visible>
+						</control>
+						<control type="image">
+							<left>180</left>
+							<top>20</top>
+							<width>4</width>
+							<height>86</height>
+							<texture>p_white.png</texture>
+							<colordiffuse>FFF2B93B</colordiffuse>
+							<visible>String.IsEqual(ListItem.Property(quality),4K)</visible>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>14</top>
+							<width>150</width>
+							<height>60</height>
+							<font>font_medium_bold</font>
+							<textcolor>FF45C4B0</textcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(quality)]</label>
+							<visible>String.IsEqual(ListItem.Property(quality),1080p)</visible>
+						</control>
+						<control type="image">
+							<left>180</left>
+							<top>20</top>
+							<width>4</width>
+							<height>86</height>
+							<texture>p_white.png</texture>
+							<colordiffuse>FF45C4B0</colordiffuse>
+							<visible>String.IsEqual(ListItem.Property(quality),1080p)</visible>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>14</top>
+							<width>150</width>
+							<height>60</height>
+							<font>font_medium_bold</font>
+							<textcolor>FF7FB2E5</textcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(quality)]</label>
+							<visible>String.IsEqual(ListItem.Property(quality),720p)</visible>
+						</control>
+						<control type="image">
+							<left>180</left>
+							<top>20</top>
+							<width>4</width>
+							<height>86</height>
+							<texture>p_white.png</texture>
+							<colordiffuse>FF7FB2E5</colordiffuse>
+							<visible>String.IsEqual(ListItem.Property(quality),720p)</visible>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>14</top>
+							<width>150</width>
+							<height>60</height>
+							<font>font_medium_bold</font>
+							<textcolor>FFA3A9AF</textcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(quality)]</label>
+							<visible>String.IsEqual(ListItem.Property(quality),SD)</visible>
+						</control>
+						<control type="image">
+							<left>180</left>
+							<top>20</top>
+							<width>4</width>
+							<height>86</height>
+							<texture>p_white.png</texture>
+							<colordiffuse>FFA3A9AF</colordiffuse>
+							<visible>String.IsEqual(ListItem.Property(quality),SD)</visible>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>76</top>
+							<width>150</width>
+							<height>30</height>
+							<font>font_statusbar</font>
+							<textcolor>dialog_fg_70</textcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(info.hdrcodec_text)]</label>
+						</control>
+						<control type="label">
+							<left>209</left>
+							<top>8</top>
+							<width>941</width>
+							<height>42</height>
+							<font>font_tiny_bold</font>
+							<textcolor>dialog_fg_100</textcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(release_title)]</label>
+						</control>
+						<control type="label">
+							<left>209</left>
+							<top>48</top>
+							<width>1141</width>
+							<height>32</height>
+							<font>font_statusbar</font>
+							<textcolor>dialog_fg_70</textcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(info.hdrcodec_text),,     ]$INFO[ListItem.Property(info.videocodec_text),,     ]$INFO[ListItem.Property(info.misc_text),,     ]$INFO[ListItem.Property(info.audiocodec_text),,     ]$INFO[ListItem.Property(info.audiochannels_text),,     ]$INFO[ListItem.Property(info.multilang_text),,     ]$INFO[ListItem.Property(info.audiolang_text),,     ]$INFO[ListItem.Property(info.subtitlelang_text),,     ]</label>
+						</control>
+						<control type="image">
+							<left>209</left>
+							<top>85</top>
+							<width>26</width>
+							<height>26</height>
+							<aspectratio>keep</aspectratio>
+							<texture>$INFO[ListItem.Property(source.icon)]</texture>
+							<visible>!String.IsEmpty(ListItem.Property(source.icon))</visible>
+						</control>
+						<control type="label">
+							<left>245</left>
+							<top>80</top>
+							<width>901</width>
+							<height>36</height>
+							<font>font_statusbar</font>
+							<textcolor>B3999999</textcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
+							<visible>!String.IsEmpty(ListItem.Property(source.icon))</visible>
+						</control>
+						<control type="label">
+							<left>209</left>
+							<top>80</top>
+							<width>937</width>
+							<height>36</height>
+							<font>font_statusbar</font>
+							<textcolor>B3999999</textcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
+							<visible>String.IsEmpty(ListItem.Property(source.icon))</visible>
+						</control>
+						<control type="label">
+							<left>1156</left>
+							<top>8</top>
+							<width>200</width>
+							<height>42</height>
+							<font>font_tiny_bold</font>
+							<textcolor>dialog_fg_100</textcolor>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(size)]</label>
+						</control>
+						<control type="label">
+							<left>1156</left>
+							<top>80</top>
+							<width>200</width>
+							<height>36</height>
+							<font>font_statusbar</font>
+							<textcolor>B3999999</textcolor>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(type)][/CAPITALIZE]</label>
+						</control>
+					</itemlayout>
+					<focusedlayout height="142" condition="!Control.HasFocus(1000)">
+						<control type="label">
+							<left>20</left>
+							<top>14</top>
+							<width>150</width>
+							<height>60</height>
+							<font>font_medium_bold</font>
+							<textcolor>FFF2B93B</textcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(quality)]</label>
+							<visible>String.IsEqual(ListItem.Property(quality),4K)</visible>
+						</control>
+						<control type="image">
+							<left>180</left>
+							<top>20</top>
+							<width>4</width>
+							<height>86</height>
+							<texture>p_white.png</texture>
+							<colordiffuse>FFF2B93B</colordiffuse>
+							<visible>String.IsEqual(ListItem.Property(quality),4K)</visible>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>14</top>
+							<width>150</width>
+							<height>60</height>
+							<font>font_medium_bold</font>
+							<textcolor>FF45C4B0</textcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(quality)]</label>
+							<visible>String.IsEqual(ListItem.Property(quality),1080p)</visible>
+						</control>
+						<control type="image">
+							<left>180</left>
+							<top>20</top>
+							<width>4</width>
+							<height>86</height>
+							<texture>p_white.png</texture>
+							<colordiffuse>FF45C4B0</colordiffuse>
+							<visible>String.IsEqual(ListItem.Property(quality),1080p)</visible>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>14</top>
+							<width>150</width>
+							<height>60</height>
+							<font>font_medium_bold</font>
+							<textcolor>FF7FB2E5</textcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(quality)]</label>
+							<visible>String.IsEqual(ListItem.Property(quality),720p)</visible>
+						</control>
+						<control type="image">
+							<left>180</left>
+							<top>20</top>
+							<width>4</width>
+							<height>86</height>
+							<texture>p_white.png</texture>
+							<colordiffuse>FF7FB2E5</colordiffuse>
+							<visible>String.IsEqual(ListItem.Property(quality),720p)</visible>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>14</top>
+							<width>150</width>
+							<height>60</height>
+							<font>font_medium_bold</font>
+							<textcolor>FFA3A9AF</textcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(quality)]</label>
+							<visible>String.IsEqual(ListItem.Property(quality),SD)</visible>
+						</control>
+						<control type="image">
+							<left>180</left>
+							<top>20</top>
+							<width>4</width>
+							<height>86</height>
+							<texture>p_white.png</texture>
+							<colordiffuse>FFA3A9AF</colordiffuse>
+							<visible>String.IsEqual(ListItem.Property(quality),SD)</visible>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>76</top>
+							<width>150</width>
+							<height>30</height>
+							<font>font_statusbar</font>
+							<textcolor>dialog_fg_70</textcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(info.hdrcodec_text)]</label>
+						</control>
+						<control type="label">
+							<left>209</left>
+							<top>8</top>
+							<width>941</width>
+							<height>42</height>
+							<font>font_tiny_bold</font>
+							<textcolor>dialog_fg_100</textcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(release_title)]</label>
+						</control>
+						<control type="label">
+							<left>209</left>
+							<top>48</top>
+							<width>1141</width>
+							<height>32</height>
+							<font>font_statusbar</font>
+							<textcolor>dialog_fg_70</textcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(info.hdrcodec_text),,     ]$INFO[ListItem.Property(info.videocodec_text),,     ]$INFO[ListItem.Property(info.misc_text),,     ]$INFO[ListItem.Property(info.audiocodec_text),,     ]$INFO[ListItem.Property(info.audiochannels_text),,     ]$INFO[ListItem.Property(info.multilang_text),,     ]$INFO[ListItem.Property(info.audiolang_text),,     ]$INFO[ListItem.Property(info.subtitlelang_text),,     ]</label>
+						</control>
+						<control type="image">
+							<left>209</left>
+							<top>85</top>
+							<width>26</width>
+							<height>26</height>
+							<aspectratio>keep</aspectratio>
+							<texture>$INFO[ListItem.Property(source.icon)]</texture>
+							<visible>!String.IsEmpty(ListItem.Property(source.icon))</visible>
+						</control>
+						<control type="label">
+							<left>245</left>
+							<top>80</top>
+							<width>901</width>
+							<height>36</height>
+							<font>font_statusbar</font>
+							<textcolor>B3999999</textcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
+							<visible>!String.IsEmpty(ListItem.Property(source.icon))</visible>
+						</control>
+						<control type="label">
+							<left>209</left>
+							<top>80</top>
+							<width>937</width>
+							<height>36</height>
+							<font>font_statusbar</font>
+							<textcolor>B3999999</textcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
+							<visible>String.IsEmpty(ListItem.Property(source.icon))</visible>
+						</control>
+						<control type="label">
+							<left>1156</left>
+							<top>8</top>
+							<width>200</width>
+							<height>42</height>
+							<font>font_tiny_bold</font>
+							<textcolor>dialog_fg_100</textcolor>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(size)]</label>
+						</control>
+						<control type="label">
+							<left>1156</left>
+							<top>80</top>
+							<width>200</width>
+							<height>36</height>
+							<font>font_statusbar</font>
+							<textcolor>B3999999</textcolor>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(type)][/CAPITALIZE]</label>
+						</control>
+					</focusedlayout>
+					<focusedlayout height="142" condition="Control.HasFocus(1000)">
+						<control type="group">
+							<left>0</left>
+							<top>0</top>
+							<width>1380</width>
+							<height>126</height>
+							<animation effect="zoom" start="0,100" end="100,100" center="0,0" time="260" tween="cubic" easing="out">Focus</animation>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>1380</width>
+								<height>126</height>
+								<texture>p_white.png</texture>
+								<colordiffuse>$VAR[ColorHighlight]</colordiffuse>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>1380</width>
+								<height>126</height>
+								<texture>p_fade_right.png</texture>
+								<colordiffuse>$VAR[ColorHighlight2]</colordiffuse>
+							</control>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>14</top>
+							<width>150</width>
+							<height>60</height>
+							<font>font_medium_bold</font>
+							<textcolor>white</textcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(quality)]</label>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>76</top>
+							<width>150</width>
+							<height>30</height>
+							<font>font_statusbar</font>
+							<textcolor>white</textcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<scroll>true</scroll>
+							<label>$INFO[ListItem.Property(info.hdrcodec_text)]</label>
+						</control>
+						<control type="image">
+							<left>180</left>
+							<top>20</top>
+							<width>4</width>
+							<height>86</height>
+							<texture>p_white.png</texture>
+							<colordiffuse>white</colordiffuse>
+						</control>
+						<control type="label">
+							<left>209</left>
+							<top>8</top>
+							<width>941</width>
+							<height>42</height>
+							<font>font_tiny_bold</font>
+							<textcolor>white</textcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+							<scroll>true</scroll>
+							<label>$INFO[ListItem.Property(release_title)]</label>
+						</control>
+						<control type="label">
+							<left>209</left>
+							<top>48</top>
+							<width>1141</width>
+							<height>32</height>
+							<font>font_statusbar</font>
+							<textcolor>white</textcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(info.hdrcodec_text),,     ]$INFO[ListItem.Property(info.videocodec_text),,     ]$INFO[ListItem.Property(info.misc_text),,     ]$INFO[ListItem.Property(info.audiocodec_text),,     ]$INFO[ListItem.Property(info.audiochannels_text),,     ]$INFO[ListItem.Property(info.multilang_text),,     ]$INFO[ListItem.Property(info.audiolang_text),,     ]$INFO[ListItem.Property(info.subtitlelang_text),,     ]</label>
+						</control>
+						<control type="image">
+							<left>209</left>
+							<top>85</top>
+							<width>26</width>
+							<height>26</height>
+							<aspectratio>keep</aspectratio>
+							<texture>$INFO[ListItem.Property(source.icon)]</texture>
+							<visible>!String.IsEmpty(ListItem.Property(source.icon))</visible>
+						</control>
+						<control type="label">
+							<left>245</left>
+							<top>80</top>
+							<width>901</width>
+							<height>36</height>
+							<font>font_statusbar</font>
+							<textcolor>white</textcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
+							<visible>!String.IsEmpty(ListItem.Property(source.icon))</visible>
+						</control>
+						<control type="label">
+							<left>209</left>
+							<top>80</top>
+							<width>937</width>
+							<height>36</height>
+							<font>font_statusbar</font>
+							<textcolor>white</textcolor>
+							<align>left</align>
+							<aligny>center</aligny>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
+							<visible>String.IsEmpty(ListItem.Property(source.icon))</visible>
+						</control>
+						<control type="label">
+							<left>1156</left>
+							<top>8</top>
+							<width>200</width>
+							<height>42</height>
+							<font>font_tiny_bold</font>
+							<textcolor>white</textcolor>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(size)]</label>
+						</control>
+						<control type="label">
+							<left>1156</left>
+							<top>80</top>
+							<width>200</width>
+							<height>36</height>
+							<font>font_statusbar</font>
+							<textcolor>white</textcolor>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(type)][/CAPITALIZE]</label>
+						</control>
+					</focusedlayout>
+				</control>
+				<control type="scrollbar" id="1111">
+					<onleft>1000</onleft>
+					<onright>2999</onright>
+					<left>1874</left>
+					<top>40</top>
+					<width>6</width>
+					<height>994</height>
+					<orientation>vertical</orientation>
+					<showonepage>false</showonepage>
+					<texturesliderbackground colordiffuse="dialog_fg_12">p_white.png</texturesliderbackground>
+					<texturesliderbar colordiffuse="B3999999">p_white.png</texturesliderbar>
+					<texturesliderbarfocus colordiffuse="$VAR[ColorHighlight]">p_white.png</texturesliderbarfocus>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

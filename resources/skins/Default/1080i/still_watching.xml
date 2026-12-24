@@ -1,185 +1,269 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Prism theme for AuraMOD. Next episode prompt (gui/windows/still_watching.py). 3014 countdown bar. -->
 <window>
-    <defaultcontrol always="true">3000</defaultcontrol>
-    <onload>Dialog.Close(fullscreeninfo,true)</onload>
-    <onload>Dialog.Close(videoosd,true)</onload>
-    
-    <controls>
-        <control type="group">
-            
-            <!-- Shadow -->
-            <control type="image">
-                <height>300</height>
-                <top>0</top>
-                <texture flipy="true">common/osd-dim.png</texture>
-            </control>
-            
-            <control type="group">
-                <left>view_pad</left>
-                <right>view_pad</right>
-                <top>view_pad</top>
-                <height>163</height>
-                
-                <!-- Episode Preview -->
-                <control type="group">
-                    <width>290</width>
-                    
-                    <!-- Fallback Thumb -->
-                    <control type="group">
-                        <visible>String.IsEmpty(Window.Property(item.art.landscape)) + String.IsEmpty(Window.Property(item.art.fanart)) + String.IsEmpty(Window.Property(item.art.thumb))</visible>
-                        
-                        <control type="image">
-                            <texture background="true" colordiffuse="PosterBack">common/geometric.png</texture>
-                            <visible>!Skin.HasSetting(DisableGeometric)</visible>
-                        </control>
-                        
-                        <control type="image">
-                            <texture background="true" colordiffuse="PosterBack">$INFO[Window().Property(texture.white)]</texture>
-                            <visible>Skin.HasSetting(DisableGeometric)</visible>
-                        </control>
-                    </control>
-                
-                    <!-- Thumb -->
-                    <control type="group">
-                        <control type="image">
-                            <texture background="true" diffuse="diffuse/landscape-small-wall.png">$INFO[Window.Property(item.art.landscape)]</texture>
-                            <bordertexture border="30" colordiffuse="Shadow">common/shadow-15.png</bordertexture>
-                            <aspectratio scalediffuse="true">scale</aspectratio>
-                        </control>
-                        
-                        <control type="image">
-                            <texture background="true" diffuse="diffuse/landscape-small-wall.png">$INFO[Window.Property(item.art.fanart)]</texture>
-                            <bordertexture border="30" colordiffuse="Shadow">common/shadow-15.png</bordertexture>
-                            <aspectratio scalediffuse="true">scale</aspectratio>
-                            <visible>String.IsEmpty(Window.Property(item.art.landscape))</visible>
-                        </control>
-                        
-                        <control type="image">
-                            <texture background="true" diffuse="diffuse/landscape-small-wall.png">$INFO[Window.Property(item.art.thumb)]</texture>
-                            <bordertexture border="30" colordiffuse="Shadow">common/shadow-15.png</bordertexture>
-                            <aspectratio scalediffuse="true">scale</aspectratio>
-                            <visible>String.IsEmpty(Window.Property(item.art.landscape)) + String.IsEmpty(Window.Property(item.art.fanart))</visible>
-                        </control>
-                    </control>
-                    
-                    
-                    <!-- Progress Bar -->
-                    <control type="progress" id="3014">
-                        <height>8</height>
-                        <bottom>0</bottom>
-                        <left>0</left>
-                        <right>0</right>
-                    </control>
-                </control>
-                
-                <!-- Labels -->
-                <control type="group">
-                    <left>330</left>
-                    
-                    <control type="label">
-                        <height>30</height>
-                        <font>font_title_small</font>
-                        <label>$ADDON[plugin.video.prism 30559]</label>
-                        <textcolor>panel_fg_100</textcolor>
-                        <visible>!Integer.IsGreater(Player.TimeRemaining,180)</visible>
-                    </control>
-                    
-                    <control type="label">
-                        <height>30</height>
-                        <font>font_title_small</font>
-                        <label>$ADDON[plugin.video.prism 30210]</label>
-                        <textcolor>panel_fg_100</textcolor>
-                        <visible>Integer.IsGreater(Player.TimeRemaining,180)</visible>
-                    </control>
-                    
-                    <!-- Details -->
-                    <control type="grouplist">
-                        <top>40</top>
-                        <height>40</height>
-                        <orientation>horizontal</orientation>
-                        <usecontrolcoords>true</usecontrolcoords>
-                        <itemgap>0</itemgap>
-                        
-                        <include content="Object_Info_Line_Label">
-                            <param name="label" value="$INFO[Window.Property(item.info.tvshowtitle)]" />
-                            <param name="textcolor" value="panel_fg_100" />
-                            <param name="divider" value="false" />
-                            <param name="fallback" value="N/A" />
-                            <param name="visible" value="true" />
-                            <param name="id" value="90001" />
-                        </include>
-                        
-                        <!-- Further Items -->
-                        <include content="Object_Info_Line_Label">
-                            <param name="id" value="90002" />
-                            <param name="label" value="$INFO[Window.Property(item.info.season),S,]$INFO[Window.Property(item.info.episode),E,]" />
-                            <param name="textcolor" value="panel_fg_100" />
-                            <param name="visible" value="true" />
-                        </include>
-                        
-                        <include content="Object_Info_Line_Label">
-                            <param name="id" value="90003" />
-                            <param name="label" value="$INFO[Window.Property(item.info.title)]" />
-                            <param name="textcolor" value="panel_fg_100" />
-                            <param name="visible" value="true" />
-                        </include>
-                        
-                        <include content="Object_Info_Line_Label">
-                            <param name="id" value="90004" />
-                            <param name="label" value="$INFO[Window.Property(item.info.aired)]" />
-                            <param name="textcolor" value="panel_fg_100" />
-                            <param name="visible" value="true" />
-                        </include>
-                        
-                        <include content="Object_Info_Line_Label">
-                            <param name="id" value="90005" />
-                            <param name="label" value="$INFO[Window.Property(item.info.rating)]" />
-                            <param name="textcolor" value="panel_fg_100" />
-                            <param name="visible" value="true" />
-                        </include>
-                    </control>
-                    
-                    <control type="button" id="3012">
-                        <top>-1000</top>
-                        <include>Defs_Hidden_Button</include>
-                    </control>
-                    
-                    <!-- Buttons -->
-                    <control type="grouplist" id="3000">
-                        <left>-16</left>
-                        <bottom>-16</bottom>
-                        <height>90</height>
-                        <orientation>horizontal</orientation>
-                        <itemgap>0</itemgap>
-                        
-                        <include content="Object_IconicButton">
-                            <param name="id" value="3001" />
-                            <param name="groupid" value="9011" />
-                            <param name="label" value="$ADDON[plugin.video.prism 30560]" />
-                            <param name="icon" value="special://skin/extras/icons/play3.png" />
-                            <param name="visible" value="!Integer.IsGreater(Player.TimeRemaining,180)" />
-                            <onclick>SendClick(3012)</onclick>
-                        </include>
-
-                        <include content="Object_IconicButton">
-                            <param name="id" value="3002" />
-                            <param name="groupid" value="9013" />
-                            <param name="label" value="$ADDON[plugin.video.prism 30820]" />
-                            <param name="icon" value="special://skin/extras/icons/enabled.png" />
-                            <param name="visible" value="true" />
-                        </include>
-                        
-                        <include content="Object_IconicButton">
-                            <param name="id" value="3003" />
-                            <param name="groupid" value="9014" />
-                            <param name="label" value="$ADDON[plugin.video.prism 30821]" />
-                            <param name="icon" value="special://skin/extras/icons/disabled.png" />
-                            <param name="visible" value="true" />
-                        </include>
-                    </control>
-                    
-                </control>
-            </control>
-        </control>
-    </controls>
+	<defaultcontrol always="true">3001</defaultcontrol>
+	<onload>Dialog.Close(fullscreeninfo,true)</onload>
+	<onload>Dialog.Close(videoosd,true)</onload>
+	<coordinates>
+		<left>0</left>
+		<top>0</top>
+		<width>1920</width>
+		<height>1080</height>
+	</coordinates>
+	<controls>
+		<control type="group">
+			<left>1452</left>
+			<top>736</top>
+			<width>420</width>
+			<height>296</height>
+			<animation type="WindowOpen">
+				<effect type="fade" start="0" end="100" time="300"/>
+				<effect type="slide" start="60,0" end="0,0" time="350" tween="cubic" easing="out"/>
+			</animation>
+			<animation type="WindowClose">
+				<effect type="fade" start="100" end="0" time="150"/>
+				<effect type="slide" start="0,0" end="30,0" time="150"/>
+			</animation>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>420</width>
+				<height>296</height>
+				<texture border="4">p_box.png</texture>
+				<colordiffuse>F2181818</colordiffuse>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>420</width>
+				<height>150</height>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">$INFO[Window().Property(item.art.thumb)]</texture>
+				<fadetime>300</fadetime>
+				<visible>!String.IsEmpty(Window().Property(item.art.thumb))</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>420</width>
+				<height>150</height>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">$INFO[Window().Property(item.art.landscape)]</texture>
+				<fadetime>300</fadetime>
+				<visible>String.IsEmpty(Window().Property(item.art.thumb)) + !String.IsEmpty(Window().Property(item.art.landscape))</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>420</width>
+				<height>150</height>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">$INFO[Window().Property(item.art.fanart)]</texture>
+				<fadetime>300</fadetime>
+				<visible>String.IsEmpty(Window().Property(item.art.thumb)) + String.IsEmpty(Window().Property(item.art.landscape)) + !String.IsEmpty(Window().Property(item.art.fanart))</visible>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>420</width>
+				<height>150</height>
+				<texture>p_white.png</texture>
+				<colordiffuse>80000000</colordiffuse>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>20</top>
+				<width>420</width>
+				<height>130</height>
+				<texture>p_fade_bottom.png</texture>
+				<colordiffuse>F0000000</colordiffuse>
+			</control>
+			<control type="label">
+				<left>20</left>
+				<top>16</top>
+				<width>380</width>
+				<height>34</height>
+				<font>font_statusbar</font>
+				<textcolor>dialog_fg_70</textcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+				<label>[COLOR $VAR[ColorHighlight]]$ADDON[plugin.video.prism 30559][/COLOR]</label>
+				<visible>!Integer.IsGreater(Player.TimeRemaining,59)</visible>
+			</control>
+			<control type="label">
+				<left>20</left>
+				<top>16</top>
+				<width>380</width>
+				<height>34</height>
+				<font>font_statusbar</font>
+				<textcolor>$VAR[ColorHighlight]</textcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+				<label>$ADDON[plugin.video.prism 30210]</label>
+				<visible>Integer.IsGreater(Player.TimeRemaining,59)</visible>
+			</control>
+			<control type="label">
+				<left>20</left>
+				<top>60</top>
+				<width>380</width>
+				<height>46</height>
+				<font>font_small_bold</font>
+				<textcolor>dialog_fg_100</textcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$INFO[Window().Property(item.info.title)]</label>
+			</control>
+			<control type="label">
+				<left>20</left>
+				<top>106</top>
+				<width>380</width>
+				<height>34</height>
+				<font>font_statusbar</font>
+				<textcolor>dialog_fg_70</textcolor>
+				<align>left</align>
+				<aligny>center</aligny>
+				<label>$INFO[Window().Property(item.info.season),S]$INFO[Window().Property(item.info.episode), · E,   ]$INFO[Window().Property(item.info.tvshowtitle)]</label>
+				<visible>!String.IsEmpty(Window().Property(item.info.tvshowtitle))</visible>
+			</control>
+			<control type="progress" id="3014">
+				<left>0</left>
+				<top>146</top>
+				<width>420</width>
+				<height>4</height>
+				<texturebg colordiffuse="dialog_fg_12">p_white.png</texturebg>
+				<lefttexture/>
+				<midtexture colordiffuse="$VAR[ColorHighlight]">p_white.png</midtexture>
+				<righttexture/>
+				<overlaytexture/>
+				<reveal>true</reveal>
+			</control>
+			<control type="group">
+				<top>154</top>
+				<width>420</width>
+				<height>46</height>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>420</width>
+					<height>46</height>
+					<texture>p_fade_left.png</texture>
+					<colordiffuse>33FFFFFF</colordiffuse>
+					<visible>Control.HasFocus(3001)</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>8</top>
+					<width>5</width>
+					<height>30</height>
+					<texture>p_white.png</texture>
+					<colordiffuse>red</colordiffuse>
+					<visible>Control.HasFocus(3001)</visible>
+				</control>
+				<control type="button" id="3001">
+					<left>0</left>
+					<top>0</top>
+					<width>420</width>
+					<height>46</height>
+					<texturefocus/>
+					<texturenofocus/>
+					<label>$ADDON[plugin.video.prism 30560]</label>
+					<font>font_tiny_bold</font>
+					<align>left</align>
+					<aligny>center</aligny>
+					<textoffsetx>40</textoffsetx>
+					<textcolor>dialog_fg_70</textcolor>
+					<focusedcolor>white</focusedcolor>
+					<onup>3003</onup>
+					<ondown>3002</ondown>
+					<onleft>3003</onleft>
+					<onright>3002</onright>
+				</control>
+			</control>
+			<control type="group">
+				<top>200</top>
+				<width>420</width>
+				<height>46</height>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>420</width>
+					<height>46</height>
+					<texture>p_fade_left.png</texture>
+					<colordiffuse>33FFFFFF</colordiffuse>
+					<visible>Control.HasFocus(3002)</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>8</top>
+					<width>5</width>
+					<height>30</height>
+					<texture>p_white.png</texture>
+					<colordiffuse>red</colordiffuse>
+					<visible>Control.HasFocus(3002)</visible>
+				</control>
+				<control type="button" id="3002">
+					<left>0</left>
+					<top>0</top>
+					<width>420</width>
+					<height>46</height>
+					<texturefocus/>
+					<texturenofocus/>
+					<label>$ADDON[plugin.video.prism 30820]</label>
+					<font>font_tiny_bold</font>
+					<align>left</align>
+					<aligny>center</aligny>
+					<textoffsetx>40</textoffsetx>
+					<textcolor>dialog_fg_70</textcolor>
+					<focusedcolor>white</focusedcolor>
+					<onup>3001</onup>
+					<ondown>3003</ondown>
+					<onleft>3001</onleft>
+					<onright>3003</onright>
+				</control>
+			</control>
+			<control type="group">
+				<top>246</top>
+				<width>420</width>
+				<height>46</height>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>420</width>
+					<height>46</height>
+					<texture>p_fade_left.png</texture>
+					<colordiffuse>33FFFFFF</colordiffuse>
+					<visible>Control.HasFocus(3003)</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>8</top>
+					<width>5</width>
+					<height>30</height>
+					<texture>p_white.png</texture>
+					<colordiffuse>red</colordiffuse>
+					<visible>Control.HasFocus(3003)</visible>
+				</control>
+				<control type="button" id="3003">
+					<left>0</left>
+					<top>0</top>
+					<width>420</width>
+					<height>46</height>
+					<texturefocus/>
+					<texturenofocus/>
+					<label>$ADDON[plugin.video.prism 30821]</label>
+					<font>font_tiny_bold</font>
+					<align>left</align>
+					<aligny>center</aligny>
+					<textoffsetx>40</textoffsetx>
+					<textcolor>dialog_fg_70</textcolor>
+					<focusedcolor>white</focusedcolor>
+					<onup>3002</onup>
+					<ondown>3001</ondown>
+					<onleft>3002</onleft>
+					<onright>3001</onright>
+				</control>
+			</control>
+		</control>
+	</controls>
 </window>
