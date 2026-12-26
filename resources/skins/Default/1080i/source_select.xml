@@ -455,7 +455,7 @@
 							<textcolor>B3999999</textcolor>
 							<align>left</align>
 							<aligny>center</aligny>
-							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ][/CAPITALIZE]</label>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
 							<visible>!String.IsEmpty(ListItem.Property(source.icon))</visible>
 						</control>
 						<control type="label">
@@ -467,7 +467,7 @@
 							<textcolor>B3999999</textcolor>
 							<align>left</align>
 							<aligny>center</aligny>
-							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ][/CAPITALIZE]</label>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
 							<visible>String.IsEmpty(ListItem.Property(source.icon))</visible>
 						</control>
 						<control type="label">
@@ -629,7 +629,7 @@
 							<textcolor>B3999999</textcolor>
 							<align>left</align>
 							<aligny>center</aligny>
-							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ][/CAPITALIZE]</label>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
 							<visible>!String.IsEmpty(ListItem.Property(source.icon))</visible>
 						</control>
 						<control type="label">
@@ -641,7 +641,7 @@
 							<textcolor>B3999999</textcolor>
 							<align>left</align>
 							<aligny>center</aligny>
-							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ][/CAPITALIZE]</label>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
 							<visible>String.IsEmpty(ListItem.Property(source.icon))</visible>
 						</control>
 						<control type="label">
@@ -763,7 +763,7 @@
 							<textcolor>white</textcolor>
 							<align>left</align>
 							<aligny>center</aligny>
-							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ][/CAPITALIZE]</label>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
 							<visible>!String.IsEmpty(ListItem.Property(source.icon))</visible>
 						</control>
 						<control type="label">
@@ -775,7 +775,7 @@
 							<textcolor>white</textcolor>
 							<align>left</align>
 							<aligny>center</aligny>
-							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ][/CAPITALIZE]</label>
+							<label>[CAPITALIZE]$INFO[ListItem.Property(provider)]$INFO[ListItem.Property(debrid_provider),   ·   ]$INFO[ListItem.Property(seeds),   ·   ,  $ADDON[plugin.video.prism 30486]][/CAPITALIZE]</label>
 							<visible>String.IsEmpty(ListItem.Property(source.icon))</visible>
 						</control>
 						<control type="label">
